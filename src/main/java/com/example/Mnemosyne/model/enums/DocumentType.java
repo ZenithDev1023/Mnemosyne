@@ -7,5 +7,6 @@ public enum DocumentType {
     EMAIL,
     RESEARCH_PAPER,
     PRESENTATION,
+    PUBLIC,
     OTHER
 }

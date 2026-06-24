@@ -6,7 +6,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import org.apache.tomcat.util.net.openssl.ciphers.Encryption;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -17,11 +16,11 @@ import com.example.Mnemosyne.model.enums.JobType;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "processing_jobs")
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Table(name = "processing_jobs")
 public class ProcessingJob {
     
     @Id

@@ -6,7 +6,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import org.apache.tomcat.util.net.openssl.ciphers.Encryption;
 import org.hibernate.annotations.CreationTimestamp;
 
 import com.example.Mnemosyne.model.enums.FeedbackType;
@@ -15,11 +14,11 @@ import java.time.LocalDateTime;
 
 
 @Entity
-@Table(name = "feedback")
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Table(name = "feedback")
 public class Feedback {
     
     @Id

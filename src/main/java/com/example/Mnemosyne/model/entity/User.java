@@ -44,6 +44,9 @@ public class User implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, unique = true, length = 100)
+    private String username;
+
     @Column(nullable = false, unique = true, length = 255)
     private String email;
 
@@ -56,7 +59,7 @@ public class User implements UserDetails {
     @Enumerated(EnumType.STRING)
     private Role role;
 
-    @Column(name = "tenant_id", nullable = false, length = 50)
+    @Column(name = "tenant_id", length = 50)
     private String tenantId;
 
     @CreationTimestamp

@@ -1,7 +1,6 @@
 package com.example.Mnemosyne.model.entity;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 
 import org.hibernate.annotations.CreationTimestamp;
@@ -9,7 +8,6 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import com.example.Mnemosyne.model.enums.DocumentStatus;
 import com.fasterxml.jackson.annotation.JsonSubTypes.Type;
-import com.nimbusds.openid.connect.sdk.assurance.evidences.DocumentType;
 
 import io.hypersistence.utils.hibernate.type.json.JsonType;
 import jakarta.persistence.Column;
@@ -20,7 +18,6 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
@@ -33,6 +30,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import com.example.Mnemosyne.model.enums.DocumentType;
+
+
 @Entity
 @Data
 @Builder
@@ -40,12 +40,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "documents", indexes = {
-    @Index(name = "idx_", columnList = ""),
-    @Index(name = "idx_", columnList = ""),
-    @Index(name = "idx_", columnList = ""),
-    @Index(name = "idx_", columnList = ""),
-})
+@Table(name = "documents")
 public class Document {
 
     @Id
@@ -66,9 +61,6 @@ public class Document {
 
     @Column(name = "storage_path", length = 500)
     private String storagePath;
-
-    @Column(name = "uploaded_at")
-    private LocalDateTime uploadedAt = LocalDateTime.now();
 
     @Column(name = "processed_at")
     private LocalDateTime processedAt;
@@ -96,7 +88,7 @@ public class Document {
 
     @Type(JsonType.class)
     @Column(columnDefinition = "jsonb")
-    private List<?> metadata;
+    private List<String> metadata;
 
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -120,7 +112,6 @@ public class Document {
     protected void onCreate() {
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
-        uploadedAt = LocalDateTime.now();
     }
 
     @PreUpdate

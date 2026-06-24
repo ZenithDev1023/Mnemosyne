@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 
+import com.example.Mnemosyne.model.enums.DocumentStatus;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -19,7 +21,7 @@ public class DocumentResponse {
     private String originalFilename;
     private Long fileSize;
     private String fileType;
-    private String status;
+    private DocumentStatus status;
     private String summary;
     private String documentType;
     private String sentiment;

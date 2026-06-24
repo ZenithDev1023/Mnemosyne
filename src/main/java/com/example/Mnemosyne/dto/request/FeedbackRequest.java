@@ -1,5 +1,7 @@
 package com.example.Mnemosyne.dto.request;
 
+import com.example.Mnemosyne.model.enums.FeedbackType;
+
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -19,7 +21,7 @@ public class FeedbackRequest {
     private Long chunkId;
     
     @NotNull(message = "Feedback type is required")
-    private String feedbackType;
+    private FeedbackType feedbackType;
     
     private String comment;
 }
